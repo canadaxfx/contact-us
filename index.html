@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .contact-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        .contact-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .contact-header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .contact-header p {
+            color: #666;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        /* Honeypot - invisible to users */
+        .honeypot {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            font-family: 'Noto Sans', Arial, sans-serif;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .success-message {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .error-message {
+            display: none;
+            background: #f44336;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .required {
+            color: #f44336;
+        }
+        
+        .math-challenge {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .math-challenge label {
+            font-size: 16px;
+        }
+        
+        .math-challenge input {
+            max-width: 100px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="contact-container">
+        <div class="contact-header">
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you. Send us a message!</p>
+        </div>
+        
+        <div class="success-message" id="successMessage">
+            Thank you for your message! Redirecting you back...
+        </div>
+        
+        <div class="error-message" id="errorMessage">
+            Please fill in all required fields.
+        </div>
+        
+        <form id="contactForm" action="https://formsubmit.co/canadaxfx1005@gmail.com" method="POST">
+            <!-- Honeypot field - hidden from users, catches bots -->
+            <div class="form-group honeypot">
+                <label for="website">Website</label>
+                <input type="text" id="website" name="_honeypot" tabindex="-1" autocomplete="off">
+            </div>
+            
+            <!-- FormSubmit.co settings -->
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" id="returnUrlInput" name="_next" value="">
+            
+            <div class="form-group">
+                <label for="name">Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" required minlength="2" maxlength="100">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email (optional)</label>
+                <input type="email" id="email" name="email">
+            </div>
+            
+            <div class="form-group">
+                <label for="subject">Subject <span class="required">*</span></label>
+                <input type="text" id="subject" name="subject" required minlength="3" maxlength="200">
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message <span class="required">*</span></label>
+                <textarea id="message" name="message" required minlength="10" maxlength="2000"></textarea>
+            </div>
+            
+            <!-- Simple math challenge -->
+            <div class="math-challenge">
+                <label for="captcha">
+                    Security Question: What is <span id="num1"></span> + <span id="num2"></span>? 
+                    <span class="required">*</span>
+                </label>
+                <input type="number" id="captcha" name="captcha" required>
+            </div>
+            
+            <button type="submit" class="submit-btn" id="submitBtn">Send Message</button>
+        </form>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('contactForm');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // Record when form loaded (for time-based spam protection)
+            const formLoadTime = Date.now();
+            
+            // Generate simple math challenge
+            const num1 = Math.floor(Math.random() * 10) + 1;
+            const num2 = Math.floor(Math.random() * 10) + 1;
+            const correctAnswer = num1 + num2;
+            
+            document.getElementById('num1').textContent = num1;
+            document.getElementById('num2').textContent = num2;
+            
+            // Get the return URL from query parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const returnUrl = urlParams.get('return') || 'https://canadaxfx.github.io/';
+            document.getElementById('returnUrlInput').value = returnUrl;
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Hide any previous messages
+                successMessage.style.display = 'none';
+                errorMessage.style.display = 'none';
+                
+                // 1. CHECK HONEYPOT (silent rejection)
+                const honeypot = document.getElementById('website').value;
+                if (honeypot !== '') {
+                    console.log('Spam detected - honeypot filled');
+                    // Silently reject - don't show error to bot
+                    return;
+                }
+                
+                // 2. CHECK SUBMISSION TIME (prevent instant bot submissions)
+                const submissionTime = Date.now();
+                const timeElapsed = (submissionTime - formLoadTime) / 1000; // seconds
+                
+                if (timeElapsed < 3) {
+                    errorMessage.textContent = 'Please take your time filling out the form.';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+                
+                // 3. CHECK RATE LIMITING (prevent rapid repeated submissions)
+                const lastSubmission = localStorage.getItem('lastContactSubmission');
+                if (lastSubmission) {
+                    const timeSince = (Date.now() - parseInt(lastSubmission)) / 60000; // minutes
+                    
+                    if (timeSince < 5) {
+                        const waitTime = Math.ceil(5 - timeSince);
+                        errorMessage.textContent = `Please wait ${waitTime} more minute(s) before submitting again.`;
+                        errorMessage.style.display = 'block';
+                        return;
+                    }
+                }
+                
+                // 4. VALIDATE FORM DATA
+                const formData = {
+                    name: document.getElementById('name').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    subject: document.getElementById('subject').value.trim(),
+                    message: document.getElementById('message').value.trim()
+                };
+                
+                if (!formData.name || !formData.subject || !formData.message) {
+                    errorMessage.textContent = 'Please fill in all required fields.';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+                
+                // Validate email format only if email is provided
+                if (formData.email) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(formData.email)) {
+                        errorMessage.textContent = 'Please enter a valid email address.';
+                        errorMessage.style.display = 'block';
+                        return;
+                    }
+                }
+                
+                // 5. CHECK MATH CHALLENGE
+                const userAnswer = parseInt(document.getElementById('captcha').value);
+                if (userAnswer !== correctAnswer) {
+                    errorMessage.textContent = 'Incorrect answer to the security question. Please try again.';
+                    errorMessage.style.display = 'block';
+                    // Generate new challenge
+                    location.reload();
+                    return;
+                }
+                
+                // 6. CHECK MESSAGE LENGTH (detect spam patterns)
+                if (formData.message.length < 10) {
+                    errorMessage.textContent = 'Please provide a more detailed message (at least 10 characters).';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+                
+                // Detect spam keywords (customize as needed)
+                const spamKeywords = ['viagra', 'casino', 'lottery', 'click here', 'buy now', 'limited time'];
+                const messageLC = formData.message.toLowerCase();
+                const hasSpam = spamKeywords.some(keyword => messageLC.includes(keyword));
+                
+                if (hasSpam) {
+                    console.log('Spam detected - suspicious keywords');
+                    errorMessage.textContent = 'Your message could not be sent. Please try again.';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+                
+                // ALL CHECKS PASSED - SUBMIT FORM
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+                
+                // Store submission time
+                localStorage.setItem('lastContactSubmission', Date.now().toString());
+                
+                // Submit the form (FormSubmit will handle the actual sending)
+                form.submit();
+                
+                // Show success message (user will be redirected by FormSubmit)
+                successMessage.style.display = 'block';
+                form.style.display = 'none';
+            });
+            
+            // Clear rate limiting after 24 hours (optional cleanup)
+            const lastSubmission = localStorage.getItem('lastContactSubmission');
+            if (lastSubmission) {
+                const hoursSince = (Date.now() - parseInt(lastSubmission)) / 3600000;
+                if (hoursSince > 24) {
+                    localStorage.removeItem('lastContactSubmission');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
