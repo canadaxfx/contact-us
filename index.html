@@ -164,7 +164,7 @@
         </div>
         
         <div class="success-message" id="successMessage">
-            Thank you for your message! Redirecting you back...
+            Thank you for your message! Redirecting in 3 seconds...
         </div>
         
         <div class="error-message" id="errorMessage">
@@ -182,6 +182,7 @@
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" id="returnUrlInput" name="_next" value="">
+            <input type="hidden" name="_autoresponse" value="Thank you for contacting us! We will get back to you soon.">
             
             <div class="form-group">
                 <label for="name">Name <span class="required">*</span></label>
@@ -234,10 +235,25 @@
             document.getElementById('num1').textContent = num1;
             document.getElementById('num2').textContent = num2;
             
-            // Get the return URL from query parameter
+            // Get the return URL from query parameter, referrer, or default
             const urlParams = new URLSearchParams(window.location.search);
-            const returnUrl = urlParams.get('return') || 'https://canadaxfx.github.io/';
+            let returnUrl = urlParams.get('return'); // Check if explicitly set
+            
+            // If no explicit return URL, use the referrer (where user came from)
+            if (!returnUrl && document.referrer) {
+                returnUrl = document.referrer;
+                console.log('Using referrer as return URL:', returnUrl);
+            }
+            
+            // Fallback to default if no return URL or referrer
+            if (!returnUrl) {
+                returnUrl = 'https://canadaxfx.github.io/';
+            }
+            
             document.getElementById('returnUrlInput').value = returnUrl;
+            
+            console.log('Contact form loaded');
+            console.log('Return URL set to:', returnUrl);
             
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
@@ -331,18 +347,27 @@
                 }
                 
                 // ALL CHECKS PASSED - SUBMIT FORM
+                console.log('Form validation passed, submitting...');
+                console.log('Redirecting to:', returnUrl);
+                
                 submitBtn.disabled = true;
                 submitBtn.textContent = 'Sending...';
                 
                 // Store submission time
                 localStorage.setItem('lastContactSubmission', Date.now().toString());
                 
+                // Show success message
+                successMessage.style.display = 'block';
+                form.style.display = 'none';
+                
                 // Submit the form (FormSubmit will handle the actual sending)
                 form.submit();
                 
-                // Show success message (user will be redirected by FormSubmit)
-                successMessage.style.display = 'block';
-                form.style.display = 'none';
+                // Fallback redirect in case FormSubmit doesn't redirect
+                setTimeout(function() {
+                    console.log('Fallback redirect executing...');
+                    window.location.href = returnUrl;
+                }, 3000);
             });
             
             // Clear rate limiting after 24 hours (optional cleanup)
